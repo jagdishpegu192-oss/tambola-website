@@ -1,0 +1,95 @@
+<!DOCTYPE html><html><head>
+<title>Online Tambola</title><style>
+
+body{
+font-family: Arial;
+text-align:center;
+background:#0b1f3a;
+color:white;
+}
+
+h1{
+margin-top:30px;
+}
+
+.number{
+font-size:70px;
+margin:20px;
+color:gold;
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+background:green;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:darkgreen;
+}
+
+.board{
+width:600px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(10,1fr);
+gap:5px;
+margin-top:30px;
+}
+
+.cell{
+padding:10px;
+background:white;
+color:black;
+font-weight:bold;
+border-radius:5px;
+}
+
+.called{
+background:red;
+color:white;
+}
+
+</style></head><body><h1>Online Tambola</h1><div class="number" id="number">0</div><button onclick="generate()">Generate Number</button>
+
+<div class="board" id="board"></div><script>
+
+let numbers=[]
+for(let i=1;i<=90;i++){
+numbers.push(i)
+}
+
+let board=document.getElementById("board")
+
+for(let i=1;i<=90;i++){
+let div=document.createElement("div")
+div.className="cell"
+div.id="num"+i
+div.innerHTML=i
+board.appendChild(div)
+}
+
+function generate(){
+
+if(numbers.length==0){
+alert("All numbers finished")
+return
+}
+
+let randomIndex=Math.floor(Math.random()*numbers.length)
+let num=numbers[randomIndex]
+
+document.getElementById("number").innerHTML=num
+
+document.getElementById("num"+num).classList.add("called")
+
+numbers.splice(randomIndex,1)
+
+}
+
+</script></body>
+</html>
